@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vulnerable Scan Target</title>
+</head>
+<body>
+  <h1>Vulnerable Scan Target</h1>
+
+  <p>
+    This application is intentionally vulnerable. It exists only to be
+    scanned. Do not deploy it.
+  </p>
+
+  <!--
+    DO NOT REMOVE THIS LINK, RENAME IT, OR STRIP ITS QUERY STRING.
+
+    A baseline DAST crawl starts at "/" and discovers routes by following
+    <a href> links. This link is the ONLY path from "/" to /calculate.
+    Remove it and the crawler never visits /calculate, never learns that
+    the "expr" parameter exists, and the eval() injection finding vanishes
+    from the scan -- which is the entire purpose of this repository.
+
+    The "?expr=2*3" part is load-bearing too, not decoration: the crawler
+    takes the parameter name to fuzz from this example query string. A bare
+    href="/calculate" gives it no parameter to attack.
+
+    The value is "2*3" and not "1+1" on purpose. "+" decodes to a space in
+    a query string, so ?expr=1+1 would arrive at eval() as "1 1" and raise
+    a SyntaxError instead of returning a clean result.
+  -->
+  <p>
+    <a href="/calculate?expr=2*3">Calculator</a>
+    &mdash; evaluates the <code>expr</code> query parameter (example: 2*3)
+  </p>
+
+  <p>urllib3 version in use: {{ urllib3_version }}</p>
+</body>
+</html>

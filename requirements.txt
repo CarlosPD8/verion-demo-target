@@ -1,0 +1,23 @@
+# Full transitive runtime closure, pinned deliberately.
+#
+# These exact versions are what a scan of this commit was captured against.
+# Regenerating or bumping any line invalidates every captured scanner result
+# pinned to this SHA. Do not "update dependencies" in this repo.
+#
+# Resolved with: pip install flask==2.3.1 "werkzeug<2.4" urllib3==1.24.1
+#                followed by pip freeze   (Python 3.11.5)
+#
+# The "werkzeug<2.4" constraint is required, not cosmetic. Flask 2.3.1
+# declares only Werkzeug>=2.3.0, so an unconstrained resolve installs
+# Werkzeug 3.1.x, which removed werkzeug.__version__ -- a symbol Flask 2.3.1
+# still reads. That combination breaks on import in flask.testing. Werkzeug
+# 2.3.8 is the line Flask 2.3.1 actually shipped against.
+blinker==1.9.0
+click==8.4.2
+colorama==0.4.6
+Flask==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+urllib3==1.24.1
+Werkzeug==2.3.8
